@@ -21,12 +21,13 @@
 
     
     <div class="announcement">
-        ART • CULTURE • HERITAGE • SOLIDARITY
+        Voices For Palestine
     </div>
 
     
     <header class="header">
-        <a href="#home" class="logo">VOICES FOR<span>.</span></a>
+        <a href="#home" class="logo">VOICES <br>
+            FOR PALESTINE<span>.</span></a>
 
         <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
             ☰
@@ -34,78 +35,120 @@
 
         <nav class="navigation" id="navigation">
             <a href="#home">Home</a>
-            <a href="#about">Our Story</a>
+            <a href="#about">About Us</a>
             <a href="#shop">Shop</a>
             <a href="#artists">Artists</a>
-            <a href="#social-action">Social Action</a>
+            <a href="index_gr.html">In Greek</a>
         </nav>
 
-        <button class="cart-button" id="cart-open">
+        <!--<button class="cart-button" id="cart-open">
             BAG (<span id="cart-count">0</span>)
-        </button>
+        </button> -->
     </header>
 
     <main>
+<section class="hero" id="home">
 
-        <!-- Hero -->
-        <section class="hero" id="home">
+    <div class="hero-content">
 
-            <div class="hero-content">
-                <p class="eyebrow">A platform for art, identity & change</p>
+        <!-- LEFT: IMAGE -->
+        <div class="hero-image">
+            <a href="assets/2.png"
+               class="image-popup-trigger"
+               id="image-popup-open"
+               aria-label="View full-size image">
 
-                <h1>
-                    Art has<br>
-                    a voice.<br>
-                    Let it be<br>
-                    heard.
-                </h1>
-
-                <p class="hero-description">
-                    Celebrating Palestinian creativity, preserving
-                    cultural heritage and supporting independent
-                    artists through meaningful art and design.
-                </p>
-
-                <a href="#shop" class="button button-dark">
-                    EXPLORE THE COLLECTION
-                </a>
-            </div>
-
-            <div class="hero-image">
                 <img
-                    src="assets/1.jpg"
+                    src="assets/2.png"
+                    width="1200"
+                    height="800"
                     alt="Artistic painting"
                 >
-<!-- 
-                <span class="image-caption">
-                    ART IS A FORM OF EXPRESSION
-                </span> -->
-            </div>
+
+            </a>
+        </div>
+        
+
+        <!-- RIGHT: TEXT -->
+        <div class="hero-text">
+
+            <p class="hero-description">
+                For the fourth consecutive year, the Palestinian people are resisting the current phase of
+                genocide and ethnic cleansing in Gaza and the West Bank, as well as the deliberate
+                blockade -and flattening- of the Strip, which is causing shortages of basic goods necessary
+                for the population’s survival. In an ever-worsening situation of starvation, the exhaustion of
+                the people is being weaponized—alongside the continued bombings, attacks, and the
+                annexation of more and more territory by the occupying army.
+            </p>
+
+            <button class="hero-read-more" id="read-more-open" type="button">
+                READ MORE <span>→</span>
+            </button>
+
+        </div>
+        
+
+    </div>
+
+</section>
+<!-- FULL IMAGE POPUP -->
+<div class="image-popup-overlay" id="image-popup">
+
+    <button
+        class="image-popup-close"
+        id="image-popup-close"
+        type="button"
+        aria-label="Close image"
+    >
+        &times;
+    </button>
+
+    <img
+        src="assets/2.png"
+        alt="Artistic painting enlarged"
+        class="image-popup-full"
+    >
+
+</div>
+
+<!-- Image popup -->
+<div class="image-popup-overlay" id="image-popup">
+    <button class="image-popup-close" id="image-popup-close" aria-label="Close image">
+        &times;
+    </button>
+
+    <img 
+        src="assets/2.png" 
+        alt="Artistic painting enlarged"
+        class="image-popup-full"
+    >
+</div>
+            
 
         </section>
 
         
-        <section class="introduction" id="about">
+<section class="introduction" id="about">
 
-            <p class="eyebrow">MORE THAN ART</p>
+    <p class="eyebrow">ABOUT US</p>
 
-            <h2>
-                Every artwork tells a story.
-                Every story deserves to be heard.
-            </h2>
+    <h2>About Voices for Palestine</h2>
 
-            <p>
-                Voices For is a creative platform celebrating
-                Palestinian artists, culture and heritage.
-                We believe in the power of creativity to connect
-                people, preserve identity and inspire meaningful action.
-            </p>
+    <p>
+        We are a small solidarity group that came together to provide immediate support to the
+Palestinian people during the critical stage of genocide, when systematic starvation began to
+threaten more lives —thousands more— than the bullets of the occupying army.
+    </p>
 
-            <a href="#social-action" class="text-link">
-                DISCOVER OUR PURPOSE →
-            </a>
+    <button
+        class="hero-read-more"
+        type="button"
+        data-read-more="about-read-more-overlay"
+    >
+        READ MORE <span>→</span>
+    </button>
 
-        </section>
+</section>
 
         
         <section class="shop section-padding" id="shop">
@@ -350,7 +393,7 @@
 
     </footer>
 
-    <!-- Shopping Cart -->
+    
     <div class="cart-overlay" id="cart-overlay"></div>
 
     <aside class="cart-panel" id="cart-panel">
@@ -373,6 +416,313 @@
         </div>
 
     </aside>
+
+    <div class="read-more-overlay" id="read-more-overlay">
+
+    <div class="read-more-modal" role="dialog"
+         aria-modal="true" aria-labelledby="read-more-title">
+
+        <button class="read-more-close" id="read-more-close"
+                type="button" aria-label="Close">
+            &times;
+        </button>
+
+        <div class="read-more-header">
+            <p class="eyebrow">VOICES FOR PALESTINE</p>
+            <h2 id="read-more-title"></h2>
+        </div>
+
+        <div class="read-more-content" id="read-more-content">
+
+            <section class="read-more-page">
+                <p class="eyebrow"></p>
+                
+
+                <p>
+                    For the fourth consecutive year, the Palestinian people are resisting the current phase of
+genocide and ethnic cleansing in Gaza and the West Bank, as well as the deliberate
+blockade -and flattening- of the Strip, which is causing shortages of basic goods necessary
+for the population’s survival. 
+<br>In an ever-worsening situation of starvation, the exhaustion of
+the people is being weaponized—alongside the continued bombings, attacks, and the
+annexation of more and more territory by the occupying army. 
+<br>The ongoing displacement of people and their exposure to changing weather conditions without adequate protection is
+one of the practices of genocide that are becoming even more dangerous at this time. The
+first storms caused flooding and severely damaged the makeshift infrastructure serving the
+population of approximately 2 million imprisoned and displaced people in Gaza.
+                </p>
+            </section>
+
+            <section class="read-more-page">
+                <p class="eyebrow"></p>
+                
+
+                <p>
+                    Palestine is resisting, and its ongoing struggle for survival under the most adverse conditions
+demonstrates not only the resilience and capacity for resistance of its people. For us, it also
+points the way toward the creation of a new, free society.
+ <br>Amid the rubble and in shelters made from any materials they can get their hands on, the people of Gaza are learning to
+organize themselves from the ground up, to create the means for their own survival, and to
+build the structures they need, to meet the needs of their communities in whatever way they
+can.<br>
+                    For example, at every camp, if they can find the resources, the teachers set up schools
+under tents, even if the children don’t have books or pencils. A group in the camp is trying to
+run a kitchen to provide one meal a day—at least for the most vulnerable people. Those who
+can sew make clothes for those in the “neighbourhood” who need them most. <br>
+Doctors and surgical assistants are setting up crowdfunding platforms for the field clinics they’re
+establishing, in order to gain access to the scarce—and ever-changing—supplies available
+on the black market due to the blockade.
+ <br>In a place where central organization has collapsed and external humanitarian aid organizations have been barred from entry or are
+systematically targeted, hindering their operations, in Gaza, they count the survivors after
+each attack, and then reorganize themselves to continue supporting as many members of
+their community as they can.
+                </p>
+            </section>
+
+
+            <section class="read-more-page">
+                <p class="eyebrow"></p>
+                
+
+                <p>
+                     The direct, material solidarity we focus on aims precisely at this: to support the autonomy
+and self-organization of such initiatives run by Gazans for Gazans in order to meet the
+needs of their own communities, and expand their efforts as much as possible.<br>
+ <br>At the same time, knowing that some families who have been displaced multiple times from north to
+south are living outside the camps, we are trying to help ensure the survival of those who
+have no access to basic necessities.<br>
+                    In this way, we feel that -to a small extent- we are making a tangible contribution to
+Palestine’s struggle for life, dignity, land, and freedom.<br>
+The forms of material solidarity we choose are related to elements of Palestinian identity, as
+well as to symbols of the struggle for liberation. For us, art is resistance, and the traditions
+and symbols of Palestine are part of its struggle for existence.
+
+                </p>
+
+                <p>
+                    Let&#39;s not stop talking about Gaza<br>
+Let&#39;s not stop considering the West Bank<br>
+Freedom for Palestine!
+                </p>
+            </section>
+
+        </div>
+
+        <div class="read-more-navigation">
+
+            <button type="button" id="read-more-prev" disabled>
+                ← PREVIOUS
+            </button>
+
+            <span id="read-more-counter">01 / 04</span>
+
+            <button type="button" id="read-more-next">
+                NEXT →
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="read-more-overlay" id="about-read-more-overlay">
+
+    <div class="read-more-modal" role="dialog"
+         aria-modal="true" aria-labelledby="about-read-more-title">
+
+        <button class="read-more-close" type="button"
+                aria-label="Close">
+            &times;
+        </button>
+
+        <div class="read-more-header">
+            <p class="eyebrow">VOICES FOR PALESTINE</p>
+            <h2 id="about-read-more-title">
+                Who we are. What we believe.
+            </h2>
+        </div>
+
+        <div class="read-more-content">
+
+            <section class="read-more-page">
+
+                <p class="eyebrow"></p>
+
+                <h3>About Voices of Palestine</h3>
+
+                <p>
+                    We are a small solidarity group that came together to provide immediate support to the
+Palestinian people during the critical stage of genocide, when systematic starvation began to
+threaten more lives —thousands more— than the bullets of the occupying army.
+Due to the ongoing blockade of the Gaza Strip, we felt that the most important expression of
+solidarity in action, as the most powerful and beneficial one we could identify, was to provide
+immediate financial support to families and small-scale local grassroots Gazan-led
+mutual-aid initiatives. In order to contribute directly to the Resistance against the
+occupation and blockade, and contribute to the hope for life and freedom of the people of
+Gaza. We joined our voices and the power of our action, because we witnessed that the
+operations to ‘combat starvation’ were also becoming tools of genocide.<br>
+[Our research into the situation in the Gaza Strip began in April 2025, following the complete
+blockade of the crossings by the zionist forces in March. A month later, we formed as a
+group and began providing systematic, material solidarity to families and mutual aid
+initiatives in May 2025]<br>
+Through our activity so far, we have managed to provide regular support
+(approximately every 10 to 14 days) to some families in Gaza with whom we are in
+direct contact, in relation to their basic needs for survival, i.e. access to food and
+medicine. We have also periodically contributed to collective efforts to provide food,
+drinking water, and medical supplies in various areas of Gaza.
+                </p>
+
+            </section>
+
+            <section class="read-more-page">
+
+                <p class="eyebrow"></p>
+
+                
+
+                
+
+                <p>
+                    Our search for safe ways to provide financial support has brought us into contact with
+international and Greek activists, groups of journalists in Gaza, and residents of Gaza and
+the West Bank.
+Our connection with families and mutual-aid initiatives in Gaza has been established
+through:<br>
+o Palestinian friends from Gaza, who inform us about the situation in the areas where
+their displaced families and friends live<br>
+o Meeting with Palestinian women from the West Bank (students in Europe) who have
+a network of contacts in both the West Bank and Gaza<br>
+o A group of journalists in Gaza (Facebook: 16th October Media Group/Palestine) and
+other journalists, such as Laith Marouf (YouTube: Free Palestine TV, FPTV)<br>
+o An activist from Bristol, active in the region since 1991 and personally connected to
+20 families in various areas of the Strip (Facebook: David Mowat)<br>
+o An artist, advocate and activist of Palestinian heritage from Naarm (Melbourne), who
+leads a small international volunteer team supporting eight Palestinian-led,
+grassroots mutual-aid initiatives working on the ground in Gaza, to deliver vital
+support for the benefit of their community (Facebook/Instagram: Anastasia La Fey,
+@anastasialafey, @gaznledcsf) <br>
+o Communication with comrades who have been involved with the struggle of the
+Palestinian people for many years, such as Nasim Alatras and Nikolas
+Kosmatopoulos, who have suggested specific mutual-aid initiatives to us<br>
+o Connecting with other solidarity groups that actively support individuals and
+collectives in Gaza with donations, who have inspired us with their work!
+(Facebook/Instagram: Colleagues for Gaza)<br>
+                </p>
+
+            </section>
+
+            <section class="read-more-page">
+
+                <p class="eyebrow"></p>
+
+                
+
+                <p>
+                    The money we collect is sent via PayPal* or a Palestinian bank account to personal
+accounts — to support individual families (they receive cash from money offices/cash
+desks) — and through platforms such as GoFundMe and Chuffed accounts, which
+have been set up for collective initiatives.<br>
+The needs of the population of Gaza CONTINUE to grow!<br>
+With the &#39;ceasefire&#39; agreement in September 2025, large-scale bombing may have stopped
+but actually the attacks and the annexation of more and more territory by the occupying
+forces have never ceased, in flagrant violation of the terms of the “peace plan.” Gaza has
+never returned to conditions that do not threaten the lives of its population—whether from
+direct military attacks, shortages of basic goods, adverse weather conditions, or the
+exhaustion of its population. Until the aid program begins to be implemented, the crossings
+are opened, and NGOs and local agencies can resume their work effectively, the
+reconstruction of Gaza can proceed, and the needs of the entire population throughout the
+Strip can be met equally, it will be some time.<br>
+Humanitarian aid continues to trickle in, NGOs from abroad continue to be targeted and
+obstructed, and shortages of basic goods are increasing—most notably medical supplies
+and food—which are essential for people’s immediate survival.<br>
+It will be some time before the crossings reopen, NGOs and local organizations resume
+effective operations, the reconstruction of Gaza moves forward, and the needs of the entire
+population throughout the Strip are met equitably. Families remain displaced, living amid the
+rubble and on the streets, with no protection from the elements, and with each change of
+season, survival becomes more difficult.<br>
+                </p>
+
+
+            </section>
+
+            <section class="read-more-page">
+
+                <p class="eyebrow"></p>
+
+                >
+
+                
+
+                <p>
+                    THERE IS NO TIME TO WASTE! The population of Gaza urgently needs clothing,
+blankets, and access to tents/shelters —in addition to their ongoing daily needs for
+food and medicine. We must intensify our efforts to provide financial support to
+initiatives for the community, which can provide support on a larger scale.<br>
+We know that solidarity is our only weapon. And it is a powerful one! ... <br>&quot;But what can I
+do, I&#39;m just one person&quot;, SAID 2 BILLION PEOPLE....<br> 
+Don&#39;t be one of them!
+By supporting small grassroots mutual-aid organizations created by Palestinians that
+are active NOW, providing daily food, medical and pharmaceutical aid, shelter, in areas
+where displaced populations have formed communities. ...<br>
+Supporting families with whom there is a personal and reliable connection, who are
+located in areas that do NOT have access to any support services, far from any aid
+initiatives...<br>
+We are doing everything we can to STAND TOGETHER with our Palestinian friends who
+are fighting for life, freedom, and dignity.<br>
+We stand AGAINST genocide, zionism, fascism, white supremacy and colonialism,
+occupation, and the blatant impunity of the ‘Israeli state’ - and FOR the rights of the
+Palestinian people!<br>
+We use our voices as loud as we can, to say:<br>
+No to the starvation that ‘Israel’ continues to impose
+No to the blockade, open all the crossings now by the occupying army
+
+No to the ongoing genocide and torture of the Palestinian people
+Freedom, Self-determination, Justice in Palestine!
+                </p>
+
+            </section>
+             <section class="read-more-page">
+
+                <p class="eyebrow"></p>
+
+                >
+
+                
+
+                <p>Voices for Palestine initiative, Heraklion
+Contact and material distribution: <a href="mailto:ourvoicesforpalestine@proton.me">ourvoicesforpalestine@proton.me</a>
+Social media: Our Voices for Palestine/@Voices_for_Palestine: Coming soon on Facebook
+and Instagram, under construction!
+*PayPal is on the BDS boycott list, but for the time being it serves individuals who have
+access to accounts, thus facilitating transactions through the cash desks available in their
+areas. We are investigating ways to make transactions possible through other means!*
+                </p>
+
+            </section>
+
+        </div>
+
+        <div class="read-more-navigation">
+
+            <button type="button" class="read-more-prev" disabled>
+                ← PREVIOUS
+            </button>
+
+            <span class="read-more-counter">01 / 04</span>
+
+            <button type="button" class="read-more-next">
+                NEXT →
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
 
     <script src="script.js"></script>
 
