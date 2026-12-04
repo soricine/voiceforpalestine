@@ -448,10 +448,6 @@ if (checkoutButton) {
 }
 
 
-/* =================================
-   READ MORE MODALS
-================================= */
-
 function initialiseReadMoreModals() {
 
     const triggers = document.querySelectorAll(
@@ -460,8 +456,6 @@ function initialiseReadMoreModals() {
 
     triggers.forEach(trigger => {
 
-        // Hero uses the first popup by default.
-        // About Us uses the popup specified in data-read-more.
         const modalId =
             trigger.dataset.readMore || "read-more-overlay";
 
@@ -472,8 +466,6 @@ function initialiseReadMoreModals() {
             return;
         }
 
-        const modal = overlay.querySelector(".read-more-modal");
-        const closeButton = overlay.querySelector(".read-more-close");
         const content = overlay.querySelector(".read-more-content");
         const pages = Array.from(
             overlay.querySelectorAll(".read-more-page")
@@ -491,25 +483,25 @@ function initialiseReadMoreModals() {
             ".read-more-counter, #read-more-counter"
         );
 
-        if (
-            !modal ||
-            !closeButton ||
-            !content ||
-            !prevButton ||
-            !nextButton ||
-            !counter ||
-            pages.length === 0
-        ) {
-            console.error(
-                "Read More popup is missing an element:",
-                modalId
-            );
+        if (!content || !prevButton || !nextButton ||
+            !counter || pages.length === 0) {
+            console.error("Read More popup is missing elements:", modalId);
             return;
         }
 
-        let currentPage = 0;
+        // Create a close button if one does not exist
+        let closeButton = overlay.querySelector(".read-more-close");
 
-        /* Show selected page */
+        if (!closeButton) {
+            closeButton = document.createElement("button");
+            closeButton.className = "read-more-close";
+            closeButton.type = "button";
+            closeButton.innerHTML = "&times;";
+            closeButton.setAttribute("aria-label", "Close popup");
+            overlay.querySelector(".read-more-layout").prepend(closeButton);
+        }
+
+        let currentPage = 0;
 
         function showPage(index) {
 
@@ -518,67 +510,35 @@ function initialiseReadMoreModals() {
             currentPage = index;
 
             pages.forEach((page, pageIndex) => {
-
                 page.classList.toggle(
                     "active",
                     pageIndex === currentPage
                 );
-
             });
 
             content.scrollTop = 0;
 
-            updateNavigation();
-
-        }
-
-
-        /* Update Previous / Next buttons */
-
-        function updateNavigation() {
-
             prevButton.disabled = currentPage === 0;
-
-            nextButton.disabled =
-                currentPage === pages.length - 1;
+            nextButton.disabled = currentPage === pages.length - 1;
 
             counter.textContent =
                 String(currentPage + 1).padStart(2, "0") +
                 " / " +
                 String(pages.length).padStart(2, "0");
-
         }
-
-
-        /* Open popup */
 
         function openModal() {
-
             showPage(0);
-
             overlay.classList.add("active");
-
             document.body.style.overflow = "hidden";
-
             closeButton.focus();
-
         }
-
-
-        /* Close popup */
 
         function closeModal() {
-
             overlay.classList.remove("active");
-
             document.body.style.overflow = "";
-
             trigger.focus();
-
         }
-
-
-        /* Event listeners */
 
         trigger.addEventListener("click", openModal);
 
@@ -592,36 +552,25 @@ function initialiseReadMoreModals() {
             showPage(currentPage - 1);
         });
 
-
-        // Close when clicking the dark background.
         overlay.addEventListener("click", event => {
-
             if (event.target === overlay) {
                 closeModal();
             }
-
         });
 
-
-        // Close with Escape.
         document.addEventListener("keydown", event => {
-
             if (
                 event.key === "Escape" &&
                 overlay.classList.contains("active")
             ) {
                 closeModal();
             }
-
         });
 
-
-        // Set the initial page and counter.
         showPage(0);
-
     });
-
 }
+
 /* =================================
    FULL IMAGE POPUP
 ================================= */

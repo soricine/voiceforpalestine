@@ -73,6 +73,7 @@ img {
     justify-content: space-between;
     border-bottom: 1px solid var(--border);
     position: sticky;
+     gap: 20px;
     top: 0;
     background: var(--cream);
     z-index: 50;
@@ -771,9 +772,15 @@ img {
         display: block;
         order: -1;
     }
-
+@media (max-width: 700px) {
+    .header-title {
+        max-width: 150px;
+        flex-basis: 150px;
+        font-size: 11px;
+    }
+}
     .navigation {
-        display: none;
+        display: flex;
         position: absolute;
         top: 72px;
         left: 0;
@@ -781,8 +788,9 @@ img {
         padding: 30px;
         background: var(--cream);
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
         border-bottom: 1px solid var(--border);
+        flex: 0 0 auto;
     }
 
     .navigation.open {
@@ -1379,4 +1387,574 @@ body:has(.read-more-overlay.active) {
         line-height: 1.7;
     }
 
+}
+/* =================================
+   CHAPTER-BASED READ MORE DESIGN
+================================= */
+
+.read-more-modal {
+    width: 100%;
+    max-width: 1050px;
+    max-height: 90vh;
+}
+
+.read-more-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 40px;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* CHAPTER MENU */
+
+.read-more-chapters {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 15px 20px 15px 0;
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+}
+
+.read-more-chapters .eyebrow {
+    margin-bottom: 15px;
+}
+
+.chapter-link {
+    display: block;
+    padding: 13px 12px;
+    color: var(--grey);
+    font-size: 12px;
+    line-height: 1.5;
+    border-left: 2px solid transparent;
+    transition: .25s ease;
+}
+
+.chapter-link:hover {
+    color: var(--red);
+    background: var(--beige);
+}
+
+.chapter-link.active {
+    color: var(--black);
+    background: var(--beige);
+    border-left-color: var(--olive);
+    font-weight: 700;
+}
+
+/* CHAPTER CONTENT */
+
+.read-more-layout .read-more-content {
+    min-width: 0;
+    min-height: 0;
+    max-height: 65vh;
+    overflow-y: auto;
+    padding: 10px 15px 20px 0;
+}
+
+.read-more-page {
+    display: none;
+}
+
+.read-more-page.active {
+    display: block;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .read-more-modal {
+        padding: 50px 22px 25px;
+        max-height: 92vh;
+    }
+
+    .read-more-layout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .read-more-chapters {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 0 0 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        overflow-y: visible;
+    }
+
+    .read-more-chapters .eyebrow {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .chapter-link {
+        padding: 9px 11px;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        font-size: 11px;
+    }
+
+    .chapter-link.active {
+        border-left: none;
+        border-bottom-color: var(--olive);
+    }
+
+    .read-more-layout .read-more-content {
+        max-height: 55vh;
+        padding-right: 8px;
+    }
+
+}
+.read-more-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    z-index: 100001;
+    background: transparent;
+    border: none;
+    color: #222;
+    font-size: 38px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.read-more-layout {
+    position: relative;
+}
+
+/* =================================
+   READ MORE POPUP - LAYOUT FIX
+================================= */
+
+/* Dark background behind the popup */
+.read-more-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(5px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Show popup */
+.read-more-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* The actual popup window */
+.read-more-layout {
+    position: relative;
+
+    width: 100%;
+    max-width: 1050px;
+    height: 80vh;
+    max-height: 800px;
+
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+
+    background: #f8f6f1;
+    color: #252525;
+
+    overflow: hidden;
+}
+
+/* Chapter menu */
+.read-more-layout > .read-more-chapters {
+    grid-column: 1;
+    grid-row: 1 / 4;
+
+    overflow-y: auto;
+    padding: 45px 25px;
+}
+
+/* Popup heading */
+.read-more-layout > .read-more-header {
+    grid-column: 2;
+    grid-row: 1;
+
+    padding: 40px 45px 10px;
+}
+
+/* Scrollable chapter content */
+.read-more-layout > .read-more-content {
+    grid-column: 2;
+    grid-row: 2;
+
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+
+    padding: 20px 45px;
+}
+
+/* Only show the selected chapter */
+.read-more-layout .read-more-page {
+    display: none;
+}
+
+.read-more-layout .read-more-page.active {
+    display: block;
+}
+
+/* Previous / Next navigation */
+.read-more-layout > .read-more-navigation {
+    grid-column: 2;
+    grid-row: 3;
+
+    padding: 20px 45px;
+}
+
+/* Close button */
+.read-more-layout .read-more-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 10;
+
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    background: transparent;
+    color: #252525;
+
+    font-size: 32px;
+    cursor: pointer;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+
+    .read-more-overlay {
+        padding: 10px;
+    }
+
+    .read-more-layout {
+        width: 100%;
+        height: 90vh;
+        max-height: none;
+
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
+    }
+
+    .read-more-layout > .read-more-chapters {
+        grid-column: 1;
+        grid-row: 1;
+
+        padding: 20px;
+    }
+
+    .read-more-layout > .read-more-header {
+        grid-column: 1;
+        grid-row: 2;
+
+        padding: 20px 25px 5px;
+    }
+
+    .read-more-layout > .read-more-content {
+        grid-column: 1;
+        grid-row: 3;
+
+        padding: 15px 25px;
+    }
+
+    .read-more-layout > .read-more-navigation {
+        grid-column: 1;
+        grid-row: 4;
+
+        padding: 15px 25px;
+    }
+}
+
+/* =================================
+   GALLERY PAGE
+================================= */
+
+.gallery-hero {
+    padding: 110px 8% 75px;
+    text-align: center;
+    background: #f7f5ef;
+}
+
+.gallery-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 400;
+    color: #24241f;
+    margin: 20px 0;
+}
+
+.gallery-hero h1 span {
+    color: #737b50;
+}
+
+.gallery-hero > p:last-child {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #77766e;
+    line-height: 1.8;
+}
+
+/* Category navigation */
+
+.gallery-categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 25px 6%;
+    border-top: 1px solid #dedbd1;
+    border-bottom: 1px solid #dedbd1;
+    background: #f7f5ef;
+}
+
+.gallery-categories a {
+    color: #51583a;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.gallery-categories a:hover {
+    color: #a34c3d;
+}
+
+/* Gallery sections */
+
+.gallery-section {
+    padding: 85px 8%;
+    background: #f7f5ef;
+    scroll-margin-top: 100px;
+}
+
+.gallery-section:nth-of-type(even) {
+    background: #eae6da;
+}
+
+.gallery-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.gallery-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 400;
+    color: #24241f;
+    margin-top: 10px;
+}
+
+.gallery-heading > p {
+    max-width: 330px;
+    color: #77766e;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Thumbnail grid */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.gallery-item {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.06);
+    opacity: 0.85;
+}
+
+/* Lightbox */
+
+.gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(20, 20, 18, 0.95);
+    padding: 70px 90px;
+}
+
+.gallery-lightbox.active {
+    display: flex;
+}
+
+.gallery-lightbox > img {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+}
+
+.gallery-lightbox button {
+    position: absolute;
+    border: none;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 35px;
+}
+
+.gallery-close {
+    top: 20px;
+    right: 30px;
+}
+
+.gallery-prev {
+    left: 25px;
+    top: 50%;
+}
+
+.gallery-next {
+    right: 25px;
+    top: 50%;
+}
+
+#gallery-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-hero {
+        padding: 75px 7% 55px;
+    }
+
+    .gallery-categories {
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .gallery-section {
+        padding: 60px 6%;
+    }
+
+    .gallery-heading {
+        display: block;
+    }
+
+    .gallery-heading > p {
+        margin-top: 12px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .gallery-lightbox {
+        padding: 55px 15px;
+    }
+
+    .gallery-prev {
+        left: 5px;
+    }
+
+    .gallery-next {
+        right: 5px;
+    }
+}
+/* Compact header title */
+.header-title {
+    display: block;
+    flex: 0 1 190px;
+    max-width: 190px;
+    min-width: 0;
+
+    font-size: 13px;
+    line-height: 1.3;
+    white-space: normal;
+    text-decoration: none;
+
+    transition: opacity 0.3s ease;
+}
+
+.header-title:hover {
+    opacity: 0.7;
+    letter-spacing: normal;
+}
+
+/* Subtle hover effect */
+.header-title:hover {
+    opacity: 0.75;
+    transform: translateY(-2px);
+    letter-spacing: 1px;
+}
+
+/* Smooth appearance */
+.header-title {
+    animation: titleFadeIn 1s ease forwards;
+}
+
+@keyframes titleFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

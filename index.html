@@ -26,8 +26,14 @@
 
     
     <header class="header">
-        <a href="#home" class="logo">VOICES <br>
-            FOR PALESTINE<span>.</span></a>
+      <a href="assets/2.png"
+                   class="image-popup-trigger header-title"
+               id="image-popup-open"
+               aria-label="View full-size image">
+
+               Καμπανια για την Παλαιστίνη
+
+            </a>
 
         <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
             ☰
@@ -36,7 +42,7 @@
         <nav class="navigation" id="navigation">
             <a href="#home">Home</a>
             <a href="#about">About Us</a>
-            <a href="#shop">Shop</a>
+            <a href="shop.html">Shop</a>
             <a href="#artists">Artists</a>
             <a href="index_gr.html">In Greek</a>
         </nav>
@@ -53,13 +59,13 @@
 
         <!-- LEFT: IMAGE -->
         <div class="hero-image">
-            <a href="assets/2.png"
+            <a href="assets/1.jpg"
                class="image-popup-trigger"
                id="image-popup-open"
                aria-label="View full-size image">
 
                 <img
-                    src="assets/2.png"
+                    src="assets/1.jpg"
                     width="1200"
                     height="800"
                     alt="Artistic painting"
@@ -419,22 +425,34 @@ threaten more lives —thousands more— than the bullets of the occupying army.
 
     <div class="read-more-overlay" id="read-more-overlay">
 
-    <div class="read-more-modal" role="dialog"
-         aria-modal="true" aria-labelledby="read-more-title">
+    <div class="read-more-layout">
 
-        <button class="read-more-close" id="read-more-close"
-                type="button" aria-label="Close">
-            &times;
-        </button>
+    <!-- CHAPTER MENU -->
+    <nav class="read-more-chapters" aria-label="Chapters">
+
+        <p class="eyebrow">CHAPTERS</p>
+
+        <a href="#hero-chapter-1" class="chapter-link active">
+            01. The Situation
+        </a>
+
+        <a href="#hero-chapter-2" class="chapter-link">
+            02. Resistance
+        </a>
+
+        <a href="#hero-chapter-3" class="chapter-link">
+            03. Solidarity
+        </a>
+
+    </nav>
 
         <div class="read-more-header">
             <p class="eyebrow">VOICES FOR PALESTINE</p>
             <h2 id="read-more-title"></h2>
         </div>
+  <div class="read-more-content">
 
-        <div class="read-more-content" id="read-more-content">
-
-            <section class="read-more-page">
+        <section class="read-more-page" id="hero-chapter-1">
                 <p class="eyebrow"></p>
                 
 
@@ -453,7 +471,7 @@ population of approximately 2 million imprisoned and displaced people in Gaza.
                 </p>
             </section>
 
-            <section class="read-more-page">
+                <section class="read-more-page" id="hero-chapter-2">
                 <p class="eyebrow"></p>
                 
 
@@ -480,7 +498,7 @@ their community as they can.
             </section>
 
 
-            <section class="read-more-page">
+            <section class="read-more-page" id="hero-chapter-3">
                 <p class="eyebrow"></p>
                 
 
@@ -530,24 +548,24 @@ Freedom for Palestine!
 
 <div class="read-more-overlay" id="about-read-more-overlay">
 
-    <div class="read-more-modal" role="dialog"
-         aria-modal="true" aria-labelledby="about-read-more-title">
+<div class="read-more-layout">
 
-        <button class="read-more-close" type="button"
-                aria-label="Close">
-            &times;
-        </button>
+    <nav class="read-more-chapters" aria-label="About chapters">
 
-        <div class="read-more-header">
-            <p class="eyebrow">VOICES FOR PALESTINE</p>
-            <h2 id="about-read-more-title">
-                Who we are. What we believe.
-            </h2>
-        </div>
+        <p class="eyebrow">CHAPTERS</p>
 
-        <div class="read-more-content">
+        <a href="#about-chapter-1" class="chapter-link active">01. Who We Are</a>
+        <a href="#about-chapter-2" class="chapter-link">02. Our Connections</a>
+        <a href="#about-chapter-3" class="chapter-link">03. Material Support</a>
+        <a href="#about-chapter-4" class="chapter-link">04. Why We Act</a>
+        <a href="#about-chapter-5" class="chapter-link">05. Our Position</a>
+        <a href="#about-chapter-6" class="chapter-link">06. Contact</a>
 
-            <section class="read-more-page">
+    </nav>
+
+  <div class="read-more-content">
+
+        <section class="read-more-page" id="about-chapter-1">
 
                 <p class="eyebrow"></p>
 
@@ -577,7 +595,8 @@ drinking water, and medical supplies in various areas of Gaza.
 
             </section>
 
-            <section class="read-more-page">
+            
+        <section class="read-more-page" id="about-chapter-2">
 
                 <p class="eyebrow"></p>
 
@@ -614,7 +633,8 @@ collectives in Gaza with donations, who have inspired us with their work!
 
             </section>
 
-            <section class="read-more-page">
+            
+        <section class="read-more-page" id="about-chapter-3">
 
                 <p class="eyebrow"></p>
 
@@ -648,7 +668,8 @@ season, survival becomes more difficult.<br>
 
             </section>
 
-            <section class="read-more-page">
+            
+        <section class="read-more-page" id="about-chapter-4">
 
                 <p class="eyebrow"></p>
 
@@ -684,7 +705,8 @@ Freedom, Self-determination, Justice in Palestine!
                 </p>
 
             </section>
-             <section class="read-more-page">
+             
+        <section class="read-more-page" id="about-chapter-4">
 
                 <p class="eyebrow"></p>
 
