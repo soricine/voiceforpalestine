@@ -1203,6 +1203,43 @@ body:has(.read-more-overlay.active) {
    FULL IMAGE POPUP
 ================================= */
 
+.image-popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.image-popup-overlay.active {
+    display: flex;
+}
+
+.image-popup-overlay img {
+    max-width: 95%;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.image-popup-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+    z-index: 100000;
+}
+
 .image-popup-trigger {
     display: block;
     width: 100%;
@@ -1957,4 +1994,15 @@ body:has(.read-more-overlay.active) {
         opacity: 1;
         transform: translateY(0);
     }
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+#home,
+#about,
+#artists,
+#shop {
+    scroll-margin-top: 100px;
 }

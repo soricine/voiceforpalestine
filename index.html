@@ -26,15 +26,12 @@
 
     
     <header class="header">
-      <a href="assets/2.png"
-                   class="image-popup-trigger header-title"
-               id="image-popup-open"
-               aria-label="View full-size image">
+     <a href="assets/2.png" target="_blank"
+   >
 
-               Καμπανια για την Παλαιστίνη
+    Καμπανια για την Παλαιστίνη
 
-            </a>
-
+</a>
         <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
             ☰
         </button>
@@ -59,13 +56,13 @@
 
         <!-- LEFT: IMAGE -->
         <div class="hero-image">
-            <a href="assets/1.jpg"
+            <a href="assets/3.jpg"
                class="image-popup-trigger"
                id="image-popup-open"
                aria-label="View full-size image">
 
                 <img
-                    src="assets/1.jpg"
+                    src="assets/3.jpg"
                     width="1200"
                     height="800"
                     alt="Artistic painting"
@@ -108,12 +105,20 @@
     >
         &times;
     </button>
-
-    <img
-        src="assets/2.png"
+      <img
+        src="assets/3.jpg"
         alt="Artistic painting enlarged"
         class="image-popup-full"
     >
+<div class="image-popup-overlay" id="image-popup">
+    
+    <button class="image-popup-close" id="image-popup-close" aria-label="Close image">
+        &times;
+    </button>
+
+    <img id="image-popup-full" src="" alt="Full-size image">
+</div>
+  
 
 </div>
 

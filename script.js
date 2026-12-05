@@ -447,6 +447,9 @@ if (checkoutButton) {
 
 }
 
+/* =================================
+   READ MORE MODALS
+================================= */
 
 function initialiseReadMoreModals() {
 
@@ -461,12 +464,11 @@ function initialiseReadMoreModals() {
 
         const overlay = document.getElementById(modalId);
 
-        if (!overlay) {
-            console.error("Read More popup not found:", modalId);
-            return;
-        }
+        if (!overlay) return;
 
+        const layout = overlay.querySelector(".read-more-layout");
         const content = overlay.querySelector(".read-more-content");
+
         const pages = Array.from(
             overlay.querySelectorAll(".read-more-page")
         );
@@ -483,25 +485,40 @@ function initialiseReadMoreModals() {
             ".read-more-counter, #read-more-counter"
         );
 
-        if (!content || !prevButton || !nextButton ||
-            !counter || pages.length === 0) {
+        const chapterLinks = overlay.querySelectorAll(".chapter-link");
+
+        if (
+            !layout ||
+            !content ||
+            !prevButton ||
+            !nextButton ||
+            !counter ||
+            pages.length === 0
+        ) {
             console.error("Read More popup is missing elements:", modalId);
             return;
         }
 
-        // Create a close button if one does not exist
+        // Create close button if it doesn't already exist.
         let closeButton = overlay.querySelector(".read-more-close");
 
         if (!closeButton) {
+
             closeButton = document.createElement("button");
+
             closeButton.className = "read-more-close";
             closeButton.type = "button";
-            closeButton.innerHTML = "&times;";
             closeButton.setAttribute("aria-label", "Close popup");
-            overlay.querySelector(".read-more-layout").prepend(closeButton);
+            closeButton.innerHTML = "&times;";
+
+            layout.appendChild(closeButton);
+
         }
 
         let currentPage = 0;
+
+
+        /* SHOW CHAPTER */
 
         function showPage(index) {
 
@@ -510,35 +527,100 @@ function initialiseReadMoreModals() {
             currentPage = index;
 
             pages.forEach((page, pageIndex) => {
+
                 page.classList.toggle(
                     "active",
                     pageIndex === currentPage
                 );
+
+            });
+
+            chapterLinks.forEach(link => {
+
+                const targetId = link.getAttribute("href");
+
+                link.classList.toggle(
+                    "active",
+                    targetId === "#" + pages[currentPage].id
+                );
+
             });
 
             content.scrollTop = 0;
 
+            updateNavigation();
+
+        }
+
+
+        /* UPDATE NAVIGATION */
+
+        function updateNavigation() {
+
             prevButton.disabled = currentPage === 0;
+
             nextButton.disabled = currentPage === pages.length - 1;
 
             counter.textContent =
                 String(currentPage + 1).padStart(2, "0") +
                 " / " +
                 String(pages.length).padStart(2, "0");
+
         }
+
+
+        /* OPEN POPUP */
 
         function openModal() {
+
             showPage(0);
+
             overlay.classList.add("active");
+
             document.body.style.overflow = "hidden";
+
             closeButton.focus();
+
         }
 
+
+        /* CLOSE POPUP */
+
         function closeModal() {
+
             overlay.classList.remove("active");
+
             document.body.style.overflow = "";
+
             trigger.focus();
+
         }
+
+
+        /* OPEN CHAPTER THROUGH HREF */
+
+        chapterLinks.forEach(link => {
+
+            link.addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                const targetId = link.getAttribute("href").substring(1);
+
+                const targetIndex = pages.findIndex(
+                    page => page.id === targetId
+                );
+
+                if (targetIndex !== -1) {
+                    showPage(targetIndex);
+                }
+
+            });
+
+        });
+
+
+        /* BUTTONS */
 
         trigger.addEventListener("click", openModal);
 
@@ -552,89 +634,185 @@ function initialiseReadMoreModals() {
             showPage(currentPage - 1);
         });
 
+
+        /* CLICK OUTSIDE */
+
         overlay.addEventListener("click", event => {
+
             if (event.target === overlay) {
                 closeModal();
             }
+
         });
 
-        document.addEventListener("keydown", event => {
-            if (
-                event.key === "Escape" &&
-                overlay.classList.contains("active")
-            ) {
-                closeModal();
-            }
-        });
 
         showPage(0);
+
     });
+
 }
+
+
+/* =================================
+   GLOBAL ESCAPE KEY
+================================= */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key !== "Escape") return;
+
+    // Close image popup
+    if (
+        imagePopup &&
+        imagePopup.classList.contains("active")
+    ) {
+        closeImagePopup();
+        return;
+    }
+
+    // Close an open Read More popup
+    const activeReadMore = document.querySelector(
+        ".read-more-overlay.active"
+    );
+
+    if (activeReadMore) {
+
+        activeReadMore.classList.remove("active");
+
+        document.body.style.overflow = "";
+
+    }
+
+});
 
 /* =================================
    FULL IMAGE POPUP
 ================================= */
 
 const imagePopup = document.getElementById("image-popup");
-const imagePopupOpen = document.getElementById("image-popup-open");
+const imagePopupFull = document.getElementById("image-popup-full");
 const imagePopupClose = document.getElementById("image-popup-close");
 
-if (imagePopup && imagePopupOpen && imagePopupClose) {
+const imageTriggers = document.querySelectorAll(".image-popup-trigger");
 
-    // Open image popup
-    imagePopupOpen.addEventListener("click", function(event) {
+
+function openImagePopup(imageUrl, imageAlt) {
+
+    if (!imagePopup || !imagePopupFull) return;
+
+    imagePopupFull.src = imageUrl;
+    imagePopupFull.alt = imageAlt || "Enlarged image";
+
+    imagePopup.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+function closeImagePopup() {
+
+    if (!imagePopup) return;
+
+    imagePopup.classList.remove("active");
+
+    document.body.style.overflow = "";
+
+}
+
+
+imageTriggers.forEach(trigger => {
+
+    trigger.addEventListener("click", function(event) {
 
         event.preventDefault();
 
-        imagePopup.classList.add("active");
+        const image = trigger.querySelector("img");
 
-        document.body.style.overflow = "hidden";
+        const imageUrl = trigger.getAttribute("href");
 
-    });
+        const imageAlt = image
+            ? image.alt
+            : "Enlarged image";
 
-    // Close with X
-    imagePopupClose.addEventListener("click", function() {
-
-        imagePopup.classList.remove("active");
-
-        document.body.style.overflow = "";
+        openImagePopup(imageUrl, imageAlt);
 
     });
 
-    // Close by clicking outside the image
+});
+
+
+if (imagePopupClose) {
+
+    imagePopupClose.addEventListener("click", closeImagePopup);
+
+}
+
+
+if (imagePopup) {
+
     imagePopup.addEventListener("click", function(event) {
 
         if (event.target === imagePopup) {
-
-            imagePopup.classList.remove("active");
-
-            document.body.style.overflow = "";
-
+            closeImagePopup();
         }
 
     });
-
-    // Close with Escape
-    document.addEventListener("keydown", function(event) {
-
-        if (
-            event.key === "Escape" &&
-            imagePopup.classList.contains("active")
-        ) {
-
-            imagePopup.classList.remove("active");
-
-            document.body.style.overflow = "";
-
-        }
-
-    });
-
-} else {
-
-    console.error("Image popup elements were not found.");
 
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const popup = document.getElementById("image-popup");
+    const popupImage = document.getElementById("image-popup-full");
+    const closeButton = document.getElementById("image-popup-close");
+
+    const imageTriggers = document.querySelectorAll(".image-popup-trigger");
+
+    if (!popup || !popupImage || !closeButton) {
+        console.error("Image popup elements are missing from the HTML.");
+        return;
+    }
+
+    // Open full-size image
+    imageTriggers.forEach(function (trigger) {
+
+        trigger.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            popupImage.src = trigger.href;
+            popup.classList.add("active");
+
+            document.body.style.overflow = "hidden";
+        });
+
+    });
+
+    // Close popup
+    function closeImagePopup() {
+        popup.classList.remove("active");
+        popupImage.src = "";
+        document.body.style.overflow = "";
+    }
+
+    // Close using X button
+    closeButton.addEventListener("click", closeImagePopup);
+
+    // Close by clicking outside the image
+    popup.addEventListener("click", function (event) {
+        if (event.target === popup) {
+            closeImagePopup();
+        }
+    });
+
+    // Close by pressing ESC
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && popup.classList.contains("active")) {
+            closeImagePopup();
+        }
+    });
+
+});
 
 displayProducts();
 updateCart();
